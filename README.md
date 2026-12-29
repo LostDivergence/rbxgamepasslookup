@@ -44,7 +44,7 @@ The bot registers its global slash command at startup. Global command updates ca
 /pass lookup id:2123517228
 ```
 
-The response contains only the Game Pass Link and Game Link fields.
+The response contains only the Game Pass Link and Game Link fields. The command is restricted to members with the Discord Administrator permission, and the bot checks this permission again at runtime.
 
 ## Important limitation
 
