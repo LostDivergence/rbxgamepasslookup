@@ -1,9 +1,10 @@
-const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require("discord.js");
 const { lookupGamePass } = require("../services/roblox");
 
 const command = new SlashCommandBuilder()
   .setName("pass")
   .setDescription("Look up a Roblox game pass")
+  .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
   .addSubcommand((subcommand) =>
     subcommand
       .setName("lookup")
@@ -19,6 +20,13 @@ const command = new SlashCommandBuilder()
   );
 
 async function execute(interaction) {
+  if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
+    return interaction.reply({
+      content: "You don't have permission to use this command.",
+      ephemeral: true
+    });
+  }
+
   const passId = interaction.options.getString("id", true).trim();
 
   if (!/^\d{1,20}$/.test(passId) || /^0+$/.test(passId)) {
